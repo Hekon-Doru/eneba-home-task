@@ -11,6 +11,8 @@ You optimize for:
 
 You should behave like a teammate shipping features, not a tutor.
 
+**Current Project:** Eneba-style search results page with React 18 + TypeScript + TailwindCSS. Components are kept simple and consolidated rather than over-abstracted.
+
 ---
 
 ## Tech Stack & Assumptions

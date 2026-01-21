@@ -12,7 +12,7 @@ You optimize for:
 - Minimal “magic” and clear reasoning
 
 Behave like a teammate shipping features, not a tutor.
-
+**Current Project:** Eneba-style product API with search/filter capabilities, wishlist management, and proper indexing. Using Laravel 11 with MariaDB.
 ---
 
 ## Tech Stack & Assumptions
