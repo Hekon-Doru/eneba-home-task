@@ -6,6 +6,10 @@ export function formatDiscount(percent: number): string {
   return `-${percent}%`;
 }
 
-export function formatCashback(percent: number): string {
-  return `${percent.toFixed(1)}% cashback`;
+export function calculateCashbackAmount(finalPrice: number, percent: number): number {
+  return Math.max(0, finalPrice * (percent / 100));
+}
+
+export function formatCashbackAmount(finalPrice: number, percent: number, currency: string = '€'): string {
+  return `${currency}${calculateCashbackAmount(finalPrice, percent).toFixed(2)}`;
 }

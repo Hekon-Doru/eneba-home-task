@@ -4,7 +4,7 @@ type ResultsMetaProps = {
 
 export function ResultsMeta({ total }: ResultsMetaProps) {
   return (
-    <div className="text-sm text-white/80 mb-4">
+    <div className="text-sm text-white/80 mt-6 mb-4">
       Results found: {total}
     </div>
   );

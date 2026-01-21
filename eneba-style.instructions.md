@@ -1,16 +1,16 @@
 # Eneba-Style Search Results Layout (React + TailwindCSS) — Replication Guidelines
 
-Goal: replicate the screenshot’s layout as closely as possible using **React 18 + TailwindCSS 3** (TypeScript preferred). This guide focuses on **structure, spacing, grid, and card anatomy** so the UI “reads” identical.
+Goal: replicate the screenshot’s layout as closely as possible using **React 18 + TailwindCSS 3** (TypeScript). This guide reflects the actual conventions used in this project: Tailwind theme tokens, current component structure, and pragmatic class choices.
 
 ---
 
 ## 1) Page Shell
 
 ### Background + Canvas
-- Use a **solid deep purple** background for the entire page (no gradient).
+- Use a solid deep purple background: `bg-eneba-purple`.
 - Content sits in a centered container with generous top padding.
 - Recommended base:
-  - `bg-[#4114A4]` (tweak slightly by eye to match)
+  - `bg-eneba-purple`
   - `max-w-6xl mx-auto px-6 pt-10 pb-10`
 
 ### Vertical Rhythm
@@ -27,54 +27,66 @@ Goal: replicate the screenshot’s layout as closely as possible using **React 1
 ## 2) Header Layout (Brand + Search + Right Controls)
 
 ### Header Row: 3 zones
-- Use a single row with:
-  1) Left: brand
-  2) Center: search input (dominant)
+- Desktop: single row layout with all zones visible
+- Mobile/tablet: stacked layout with search below brand
+  1) Left: brand with gradient logomark
+  2) Center: search input (dominant, full-width on mobile)
   3) Right: locale/currency + icons + avatar
 
 **Layout**
-- Wrapper: `flex items-center justify-between`
-- Left: `flex items-center gap-3`
-- Center: `flex-1 flex justify-center`
-- Right: `flex items-center gap-6`
+- Wrapper: `flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-4`
+- Left: `flex items-center gap-2.5 text-white`
+- Center: stacked on mobile, aligned with language button: `order-2 w-full md:order-none md:flex md:items-center md:gap-3`
+- Right: `flex items-center gap-4 text-white order-3`
 
 ### Brand
-- White wordmark, visually heavy.
-- Typical:
-  - `text-white font-semibold text-3xl tracking-tight`
-- Keep logo icon + text aligned:
-  - `flex items-center gap-3`
+- Use the provided logo asset `enebalogo.svg`.
+- Image sizing: `h-14 w-auto shrink-0`.
+- Container: `flex items-center gap-2.5 text-white`.
 
 ### Search Input
-- Dominant, fixed width on desktop:
-  - `w-[560px]` (acceptable range: 520–620)
+- Responsive width:
+  - Mobile: `w-full`
+  - Tablet/desktop: `md:max-w-sm lg:max-w-md` (keeps it compact and centered in header)
 - Height:
-  - `h-14`
+  - `h-12`
 - Shape:
-  - `rounded-md` (not pill)
+  - `rounded-md`
 - Border:
-  - `border border-white/25`
+  - `border-2 border-white/50`
 - Background:
   - `bg-transparent`
 - Text:
-  - `text-white placeholder-white/70`
+  - `text-white placeholder-white/50`
+  - Placeholder: "split fiction"
 - Padding:
   - `pl-12 pr-12`
 - Icons:
-  - Left magnifier: absolute `left-4 top-1/2 -translate-y-1/2`
-  - Right clear (X): absolute `right-4 top-1/2 -translate-y-1/2`
+  - Left magnifier: `absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60`
+  - Right clear (X): `absolute right-3 top-1/2 -translate-y-1/2` (visible only when input has value)
+- Focus state:
+  - `focus-visible:outline-none focus-visible:border-white/70 transition-all`
 
-**Focus**
-- Keep subtle, not neon:
-  - `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30`
+**Language Button**
+- Sits to the right of the input on larger screens.
+- Styling: `flex items-center gap-2 px-3 py-1.5 rounded-sm hover:bg-white/10 transition-colors whitespace-nowrap`.
+- Text: `text-sm text-white/90 font-medium`.
+
+**Clear Button**
+- Type: `button` with `onClick` handler
+- Styling:
+  - `p-1 rounded-md text-white/60 hover:text-white hover:bg-white/10 focus-visible:outline-none`
+- Action: clears search input and triggers callback
 
 ### Right Controls
-- Locale text:
-  - `text-sm text-white/80`
-- Icons:
-  - `w-5 h-5 text-white/90`
+- Icon buttons (Wishlist, Cart):
+  - `p-2 rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-all`
+  - SVG size: `w-6 h-6`
+  - `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30`
 - Avatar:
-  - `w-8 h-8 rounded-full border border-white/20`
+  - `w-9 h-9 rounded-full`
+  - `bg-gradient-to-br from-purple-400 via-pink-400 to-orange-300`
+  - Centered letter (e.g., "U") in white.
 
 ---
 
@@ -94,7 +106,7 @@ Goal: replicate the screenshot’s layout as closely as possible using **React 1
 - Responsive:
   - `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`
 - Spacing:
-  - `gap-x-6 gap-y-8` (or `gap-6` if you want tighter)
+  - `gap-6` (tight, consistent)
 
 ---
 
@@ -102,11 +114,13 @@ Goal: replicate the screenshot’s layout as closely as possible using **React 1
 
 ### Card Container
 - Background: darker purple than the page.
-  - e.g. `bg-[#24184B]` or a consistent `bg-white/5`
+  - `bg-eneba-card`
 - Border: brighter purple outline, visible.
-  - e.g. `border-2 border-[#5B2BCE]` (tweak by eye)
+  - `border-2 border-eneba-border`
 - Radius:
   - `rounded-md` (subtle)
+- Flexbox layout:
+  - `flex flex-col` (ensures content fills space, footer stays at bottom)
 - Must clip contents:
   - `overflow-hidden`
 
@@ -120,21 +134,26 @@ Goal: replicate the screenshot’s layout as closely as possible using **React 1
   - `w-full h-full object-cover`
 
 #### Cashback Badge (bottom-left overlay)
-- Absolute position: `left-3 bottom-3`
-- Pill styling:
-  - `rounded-full px-3 py-1`
-  - `bg-teal-300` (or similar teal)
+- Absolute position: `absolute left-0 bottom-11`
+- Rectangular shape (no rounded edges)
+- Position: overlay on image above platform strip
+- Styling:
+  - `px-3 py-1 bg-teal-300 flex items-center gap-2`
 - Text:
-  - `text-[11px] font-bold tracking-wide text-[#053B3B]`
+  - `text-[11px] font-bold tracking-wide text-[#053B3B] uppercase`
+- Label: "CASHBACK" with currency icon
+- Note: Actual cashback amount shown in pricing block below
 
 ---
 
-### B) Platform Strip (thin row under image)
-- Height: ~28–32px feel.
+### B) Platform Strip (overlay on image)
+- Position: overlay on image bottom
+- Absolute position: `absolute inset-x-0 bottom-0`
+- Height: ~32px
 - Background: translucent dark overlay:
   - `bg-black/35`
 - Layout:
-  - `flex items-center justify-center gap-2`
+  - `h-8 flex items-center justify-center gap-2 px-3`
 - Text:
   - `text-xs text-white/80`
 
@@ -144,7 +163,7 @@ Goal: replicate the screenshot’s layout as closely as possible using **React 1
 - Padding:
   - `p-4`
 - Stack:
-  - `space-y-3`
+  - `space-y-3 flex-1` (flex-1 pushes footer to bottom)
 
 #### Title
 - White, compact, max 2 lines:
@@ -177,36 +196,39 @@ Use a 3-line structure:
 #### Cashback line
 - Green + compact:
   - `text-xs text-emerald-400 font-semibold`
+- Format: `Cashback: €1.50` (calculated amount in currency)
+- Calculation: `final_price * (cashback_percent / 100)`
 
 ---
 
 ### E) Footer Row (wishlist count)
 - Bottom row: icon + number, left aligned.
 - Style:
-  - `flex items-center gap-2 text-white/70 text-xs`
-- Use an outlined heart icon to match.
+  - `flex items-center gap-2 text-white/70 text-xs pt-2`
+- Heart icon: outlined, `w-4 h-4`
+- Count formatting: use `toLocaleString()` for readable numbers
 
 ---
 
-## 6) Layout Tokens (Consistency Rules)
+## 6) Theme Tokens (Consistency Rules)
 
-Use consistent tokens everywhere (Tailwind classes or theme variables):
+Use the Tailwind theme tokens defined in `tailwind.config.ts`:
 
-- Page background: `bg-[#4114A4]`
-- Card background: `bg-[#24184B]` (or a single consistent alternative)
-- Card border: `border-[#5B2BCE]`
+- Page background: `bg-eneba-purple`
+- Card background: `bg-eneba-card`
+- Card border: `border-eneba-border`
 - Muted text: `text-white/70`
 - Secondary muted: `text-white/50`
 - Accent green: `text-emerald-400`
 - Badge teal: `bg-teal-300`
 
-Avoid mixing multiple purples/greens unless necessary—small variations break “identical” feel.
+Avoid introducing new purples/greens—stick to the configured palette.
 
 ---
 
 ## 7) Responsiveness (Keep Visual Identity)
 
-- Desktop: header stays in one row; search stays fixed width.
+- Desktop: header stays in one row; search stays compact (`md:max-w-sm lg:max-w-md`).
 - Mobile/tablet:
   - Header stacks: search becomes `w-full` and drops below brand row.
   - Right controls remain accessible (top row or second row right-aligned).
@@ -219,9 +241,9 @@ Avoid mixing multiple purples/greens unless necessary—small variations break �
 ## 8) Suggested Component Breakdown (Maintainable Replication)
 
 - `Header`
-  - `Brand`
-  - `SearchInput`
-  - `TopControls`
+  - `Brand` (logo image)
+  - `SearchInput` (with clear and language button)
+  - `TopControls` (wishlist, cart, avatar)
 - `ResultsMeta`
 - `ProductGrid`
   - `ProductCard`
@@ -250,8 +272,13 @@ Keep “reusable components” minimal; extract only if repeated across screens.
 
 ## 10) Implementation Notes (Practical Details)
 
-- Use `line-clamp-2` for titles; ensure Tailwind line-clamp plugin is enabled if needed.
-- Use `aspect-[3/4]` for cover; if unsupported, emulate with fixed height per breakpoint.
-- Prefer `container` alignment: header, results label, and grid must share the same horizontal padding.
+- **Line clamp**: Use `line-clamp-2` for titles; `@tailwindcss/line-clamp` is enabled in `tailwind.config.ts`.
+- **Aspect ratio**: Use `aspect-[3/4]` for cover image; Tailwind 3+ supports this natively.
+- **Container alignment**: Header, results label, and grid must share the same horizontal padding (`px-6`).
+- **Platform overlay**: Positioned absolutely on image with `inset-x-0 bottom-0` to span full width at bottom.
+- **Cashback overlay**: Positioned absolutely above platform using `bottom-11` to create gap; flush left with `left-0`.
+- **Cashback amount**: Calculate as `final_price * (cashback_percent / 100)` and format with `toLocaleString` or `toFixed(2)` for currency.
+- **Search placeholder**: "split fiction".
+- **Mobile header**: Use flex order classes (`order-*`) to keep brand first, search second, controls third.
 
 ---
