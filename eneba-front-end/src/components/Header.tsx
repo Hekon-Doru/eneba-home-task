@@ -1,4 +1,4 @@
-import type { FormEvent, ReactNode } from 'react';
+import type { FormEvent } from 'react';
 import { useState } from 'react';
 import enebaLogo from '../assets/enebalogo.svg';
 import lithuaniaFlag from '../assets/flag-lithuania.svg';
@@ -148,19 +148,5 @@ function SearchInput({ onSearch }: { onSearch: (query: string) => void }) {
         </button>
       )}
     </form>
-  );
-}
-
-function IconButton({ ariaLabel, children }: { ariaLabel: string; children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-label={ariaLabel}
-      className="p-2 rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-    >
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
-        {children}
-      </svg>
-    </button>
   );
 }

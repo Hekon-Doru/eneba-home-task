@@ -5,6 +5,7 @@ app = 'eneba-home-task'
 primary_region = 'ams'
 
 [build]
+  dockerfile = "Dockerfile"
 
 [env]
   APP_ENV = 'production'

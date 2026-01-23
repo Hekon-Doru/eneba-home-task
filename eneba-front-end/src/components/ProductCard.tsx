@@ -1,15 +1,29 @@
 import type { Product } from '../types/product';
 import { formatPrice, formatDiscount, formatCashbackAmount } from '../utils/formatPrice';
 import steamLogo from '../assets/Steam-Logo.svg';
+import psnLogo from '../assets/psn.svg';
+import xboxLogo from '../assets/xbox.svg';
+import rockstarLogo from '../assets/rockstar.svg';
+import nintendoLogo from '../assets/nintendo.svg';
 
 type ProductCardProps = {
   product: Product;
+};
+
+const platformLogos: Record<string, string> = {
+  steam: steamLogo,
+  psn: psnLogo,
+  xbox: xboxLogo,
+  rockstar: rockstarLogo,
+  nintendo: nintendoLogo,
 };
 
 export function ProductCard({ product }: ProductCardProps) {
   const hasCashback = product.cashback_percent > 0;
   const hasDiscount = product.discount_percent > 0;
   const wishlistCount = product.wishlist_count.toLocaleString();
+  const platformKey = product.platform.toLowerCase();
+  const platformLogo = platformLogos[platformKey];
 
   return (
     <article className="bg-eneba-card border-2 border-teal-400 overflow-hidden flex flex-col">
@@ -27,8 +41,8 @@ export function ProductCard({ product }: ProductCardProps) {
         )}
 
         <div className="absolute inset-x-0 bottom-0 bg-black/35 backdrop-blur-sm h-5 flex items-center justify-center gap-1.5 px-3">
-          {product.platform.toLowerCase() === 'steam' && (
-            <img src={steamLogo} alt="Steam" className="h-3 w-auto" />
+          {platformLogo && (
+            <img src={platformLogo} alt={product.platform} className="h-3 w-auto" />
           )}
           <span className="text-[10px] text-white/80">{product.platform}</span>
         </div>
@@ -64,7 +78,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="p-4 flex flex-col flex-1">
         {/* Title and Region Group */}
         <div className="mb-auto">
-          <h3 className="text-sm font-normal text-white leading-snug line-clamp-2 mb-2">
+          <h3 className="text-sm font-bold text-white leading-snug line-clamp-2 mb-2">
             {product.title}
           </h3>
           <div className="text-[10px] font-bold tracking-wider uppercase text-eneba-cashback">
