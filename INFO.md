@@ -53,6 +53,7 @@ installed Laravel, and set up mariaDB using XAMPP.
             Create: README.md for local setup instructions            
        ```
 
+## Day 3-4
 8. **Hosting**
       Changed from MariaDB to PostgreSQL, to be supported by fly.io
       Had to run multiple iterations to setup docker and finally launch the app.
