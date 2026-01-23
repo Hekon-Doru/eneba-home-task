@@ -12,7 +12,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const wishlistCount = product.wishlist_count.toLocaleString();
 
   return (
-    <article className="bg-eneba-card border-2 border-eneba-border rounded-sm overflow-hidden flex flex-col">
+    <article className="bg-eneba-card border-2 border-teal-400 overflow-hidden flex flex-col">
       <div className="relative aspect-[3/4] w-full">
         {product.image_url ? (
           <img
@@ -26,17 +26,17 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 bg-black/35 backdrop-blur-sm h-8 flex items-center justify-center gap-2 px-3">
+        <div className="absolute inset-x-0 bottom-0 bg-black/35 backdrop-blur-sm h-5 flex items-center justify-center gap-1.5 px-3">
           {product.platform.toLowerCase() === 'steam' && (
-            <img src={steamLogo} alt="Steam" className="h-4 w-auto" />
+            <img src={steamLogo} alt="Steam" className="h-3 w-auto" />
           )}
-          <span className="text-xs text-white/80">{product.platform}</span>
+          <span className="text-[10px] text-white/80">{product.platform}</span>
         </div>
 
         {hasCashback && (
-          <div className="absolute left-0 bottom-11 px-3 py-1 bg-teal-300 flex items-center gap-2">
+          <div className="absolute left-0 bottom-7 px-2.5 py-1.5 bg-eneba-cashback flex items-center gap-1.5">
             <svg
-              className="w-4 h-4 text-[#053B3B]"
+              className="w-4 h-4 text-eneba-cashback-text"
               viewBox="0 0 16 16"
               fill="none"
               stroke="currentColor"
@@ -54,47 +54,51 @@ export function ProductCard({ product }: ProductCardProps) {
                 d="M8 5.25v5.5M5.25 8h5.5"
               />
             </svg>
-            <span className="text-[11px] font-bold tracking-wide text-[#053B3B] uppercase">
+            <span className="text-[10px] font-extrabold tracking-wide text-eneba-cashback-text uppercase">
               Cashback
             </span>
           </div>
         )}
       </div>
 
-      <div className="p-4 space-y-3 flex-1">
-        <h3 className="text-sm font-semibold text-white line-clamp-2">
-          {product.title}
-        </h3>
-
-        <div className="text-xs font-bold tracking-widest text-emerald-400">
-          {product.region?.toUpperCase()}
+      <div className="p-4 flex flex-col flex-1">
+        {/* Title and Region Group */}
+        <div className="mb-auto">
+          <h3 className="text-sm font-normal text-white leading-snug line-clamp-2 mb-2">
+            {product.title}
+          </h3>
+          <div className="text-[10px] font-bold tracking-wider uppercase text-eneba-cashback">
+            {product.region}
+          </div>
         </div>
 
-        <div className="space-y-2">
-          <div className="text-xs text-white/70 flex items-center gap-2 flex-wrap">
+        {/* Price Group */}
+        <div className="mt-4">
+          <div className="text-[11px] text-white/50 mb-0.5 flex items-center gap-1.5 flex-wrap">
             <span>From</span>
             {hasDiscount ? (
               <>
-                <span className="line-through text-white/40">{formatPrice(product.price)}</span>
-                <span className="text-emerald-400 font-bold">{formatDiscount(product.discount_percent)}</span>
+                <span className="line-through text-white/30 font-bold">{formatPrice(product.price)}</span>
+                <span className="text-lime-400 font-bold">{formatDiscount(product.discount_percent)}</span>
               </>
             ) : (
-              <span className="text-white/80">{formatPrice(product.price)}</span>
+              <span>{formatPrice(product.price)}</span>
             )}
           </div>
 
-          <div className="text-2xl font-extrabold text-white leading-none">
+          <div className="text-[22px] font-bold text-white mb-0.5 leading-none">
             {formatPrice(product.final_price)}
           </div>
 
           {hasCashback && (
-            <div className="text-xs text-emerald-400 font-semibold">
+            <div className="text-[11px] font-bold text-lime-400">
               Cashback: {formatCashbackAmount(product.final_price, product.cashback_percent)}
             </div>
           )}
         </div>
 
-        <div className="flex items-center gap-2 text-white/70 text-xs pt-2">
+        {/* Wishlist Count */}
+        <div className="flex items-center gap-1.5 text-white/60 text-xs mt-3">
           <svg
             className="w-4 h-4"
             fill="none"

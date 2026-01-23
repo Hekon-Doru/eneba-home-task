@@ -9,9 +9,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        'eneba-purple': '#4114A4',
-        'eneba-card': '#24184B',
-        'eneba-border': '#5B2BCE',
+        'eneba-purple': '#4518AC',
+        'eneba-card': '#1E1B3C',
+        'eneba-border': '#7C3AED',
+        'eneba-green': '#4ADE80',
+        'eneba-cashback': '#5EEAD4',
+        'eneba-cashback-text': '#134E4A',
       },
     },
   },
