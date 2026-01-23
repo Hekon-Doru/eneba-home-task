@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # Database service
+  db:
+    image: postgres:16-alpine
+    container_name: eneba-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: eneba
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - eneba-network
+
+  # Backend service (Laravel)
+  backend:
+    build:
+      context: ./eneba-backend
+      dockerfile: Dockerfile
+    container_name: eneba-backend
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./eneba-backend:/var/www
+      - backend_vendor:/var/www/vendor
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - DB_CONNECTION=pgsql
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_DATABASE=eneba
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
+    depends_on:
+      - db
+    networks:
+      - eneba-network
+    command: >
+      sh -c "
+        php artisan serve --host=0.0.0.0 --port=8000
+      "
+    ports:
+      - "8000:8000"
+
+  # Frontend service (React)
+  frontend:
+    build:
+      context: ./eneba-front-end
+      dockerfile: Dockerfile
+    container_name: eneba-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - eneba-network
+
+networks:
+  eneba-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  backend_vendor:
+    driver: local

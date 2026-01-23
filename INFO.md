@@ -54,4 +54,6 @@ installed Laravel, and set up mariaDB using XAMPP.
        ```
 
 8. **Hosting**
-      Chose Railway
+      Fly.io 
+      Migrated db to postgre, to match fly.io requirements
+   
