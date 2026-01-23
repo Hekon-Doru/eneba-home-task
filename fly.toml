@@ -1,15 +1,12 @@
-# fly.toml app configuration file
-# See https://fly.io/docs/reference/configuration/ for information
+# fly.toml app configuration file generated for eneba-home-task on 2026-01-23T13:50:35Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
 app = 'eneba-home-task'
-primary_region = 'ams'
+primary_region = 'iad'
 
 [build]
-
-[env]
-  APP_ENV = 'production'
-  APP_DEBUG = 'false'
-  LOG_CHANNEL = 'stderr'
 
 [http_service]
   internal_port = 8080
@@ -19,12 +16,8 @@ primary_region = 'ams'
   min_machines_running = 0
   processes = ['app']
 
-  [http_service.concurrency]
-    type = 'requests'
-    hard_limit = 250
-    soft_limit = 200
-
 [[vm]]
   memory = '1gb'
   cpu_kind = 'shared'
   cpus = 1
+  memory_mb = 1024
