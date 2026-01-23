@@ -1,6 +1,29 @@
 .git
 .gitignore
+*.instructions.md
+INFO.md
+SETUP.md
+DOCKER.md
 README.md
-*.md
 .env
-.env.example
+
+# Backend files to ignore
+eneba-backend/vendor/
+eneba-backend/node_modules/
+eneba-backend/.env
+eneba-backend/.env.backup
+eneba-backend/.env.example
+eneba-backend/storage/logs/*
+eneba-backend/storage/framework/cache/*
+eneba-backend/storage/framework/sessions/*
+eneba-backend/storage/framework/views/*
+eneba-backend/bootstrap/cache/*
+eneba-backend/.phpunit.result.cache
+eneba-backend/.git/
+eneba-backend/.github/
+
+# Frontend files to ignore
+eneba-front-end/node_modules/
+eneba-front-end/dist/
+eneba-front-end/.env
+eneba-front-end/.env.local

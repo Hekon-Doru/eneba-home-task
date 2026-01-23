@@ -60,6 +60,9 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Copy backend application files
 COPY eneba-backend/ ./
 
+# Copy production environment file
+COPY eneba-backend/.env.production .env
+
 # Install PHP dependencies (skip scripts to avoid errors before .env is configured)
 RUN composer install --optimize-autoloader --no-dev --no-scripts
 
@@ -85,7 +88,9 @@ RUN apk add --no-cache \
     oniguruma \
     libxml2 \
     nginx \
-    supervisor
+    supervisor \
+    curl \
+    bash
 
 # Install development dependencies for PHP extensions
 RUN apk add --no-cache --virtual .build-deps \
@@ -133,15 +138,26 @@ server {
 
     # Backend API - proxy to PHP-FPM
     location /api {
-        root /var/www/backend/public;
-        try_files \$uri \$uri/ /index.php?\$query_string;
+        alias /var/www/backend/public;
+        try_files \$uri \$uri/ @laravel;
         
         location ~ \.php$ {
             fastcgi_pass 127.0.0.1:9000;
             fastcgi_index index.php;
             fastcgi_param SCRIPT_FILENAME /var/www/backend/public/index.php;
             include fastcgi_params;
+            fastcgi_param PATH_INFO \$fastcgi_path_info;
         }
+    }
+    
+    location @laravel {
+        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME /var/www/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        include fastcgi_params;
+        fastcgi_param PATH_INFO \$uri;
+        fastcgi_param QUERY_STRING \$query_string;
     }
 
     # Serve Laravel public assets
@@ -194,8 +210,21 @@ EOF
 # Create log directories
 RUN mkdir -p /var/log/supervisor /var/log/nginx /var/www/backend/storage/logs
 
-# Set proper permissions
-RUN chown -R www-data:www-data /var/www/backend/storage /var/www/backend/bootstrap/cache
+# Create SQLite database directory and setup Laravel
+RUN mkdir -p /var/www/backend/database && \
+    touch /var/www/backend/database/database.sqlite && \
+    mkdir -p /var/www/backend/storage/framework/{sessions,views,cache} && \
+    mkdir -p /var/www/backend/storage/logs && \
+    chown -R www-data:www-data /var/www/backend/database /var/www/backend/storage /var/www/backend/bootstrap/cache && \
+    chmod -R 775 /var/www/backend/database /var/www/backend/storage /var/www/backend/bootstrap/cache
+
+# Create initialization script that runs before supervisor
+RUN echo '#!/bin/sh' > /usr/local/bin/init-laravel.sh && \
+    echo 'cd /var/www/backend' >> /usr/local/bin/init-laravel.sh && \
+    echo 'php artisan migrate --force 2>&1 || echo "Migrations skipped"' >> /usr/local/bin/init-laravel.sh && \
+    echo 'php artisan db:seed --force 2>&1 || echo "Seeding skipped"' >> /usr/local/bin/init-laravel.sh && \
+    echo 'exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf' >> /usr/local/bin/init-laravel.sh && \
+    chmod +x /usr/local/bin/init-laravel.sh
 
 # Expose port 8080 (Fly.io requirement)
 EXPOSE 8080
@@ -204,5 +233,5 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=40s \
     CMD curl -f http://localhost:8080/ || exit 1
 
-# Start supervisor to manage both nginx and php-fpm
-CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
+# Start with init script that runs migrations then supervisor
+CMD ["/usr/local/bin/init-laravel.sh"]
