@@ -132,7 +132,7 @@ function SearchInput({ onSearch }: { onSearch: (query: string) => void }) {
         aria-label="Search products"
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        placeholder="split fiction"
+        placeholder="Search for games"
         className="w-full h-12 border-2 border-white/50 bg-transparent text-white placeholder-white/50 pl-12 pr-12 text-sm focus-visible:outline-none focus-visible:border-white/70 transition-all"
       />
       {value && (
