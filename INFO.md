@@ -55,5 +55,6 @@ installed Laravel, and set up mariaDB using XAMPP.
 
 8. **Hosting**
       Fly.io 
-      Migrated db to postgre, to match fly.io requirements
+      Changed from MariaDB to Postgre, to be supported by fly.io
+      Added missing dependacies.
    

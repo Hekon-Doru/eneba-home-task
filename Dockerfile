@@ -34,6 +34,9 @@ RUN apk add --no-cache \
     git \
     curl \
     libpng-dev \
+    libjpeg-turbo-dev \
+    libwebp-dev \
+    freetype-dev \
     oniguruma-dev \
     libxml2-dev \
     zip \
@@ -41,6 +44,12 @@ RUN apk add --no-cache \
     postgresql-dev \
     nginx \
     supervisor
+
+# Configure and install GD extension
+RUN docker-php-ext-configure gd \
+    --with-freetype \
+    --with-jpeg \
+    --with-webp
 
 # Install PHP extensions
 RUN docker-php-ext-install pdo_pgsql pgsql mbstring exif pcntl bcmath gd
@@ -70,13 +79,34 @@ WORKDIR /var/www
 RUN apk add --no-cache \
     postgresql-dev \
     libpng \
+    libjpeg-turbo \
+    libwebp \
+    freetype \
     oniguruma \
     libxml2 \
     nginx \
     supervisor
 
+# Install development dependencies for PHP extensions
+RUN apk add --no-cache --virtual .build-deps \
+    libpng-dev \
+    libjpeg-turbo-dev \
+    libwebp-dev \
+    freetype-dev \
+    oniguruma-dev \
+    libxml2-dev
+
+# Configure and install GD extension
+RUN docker-php-ext-configure gd \
+    --with-freetype \
+    --with-jpeg \
+    --with-webp
+
 # Install PHP extensions
 RUN docker-php-ext-install pdo_pgsql pgsql mbstring exif pcntl bcmath gd
+
+# Remove build dependencies to reduce image size
+RUN apk del .build-deps
 
 # Copy backend from build stage
 COPY --from=backend-setup /var/www/backend /var/www/backend
