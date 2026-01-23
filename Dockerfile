@@ -60,8 +60,8 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Copy backend application files
 COPY eneba-backend/ ./
 
-# Install PHP dependencies
-RUN composer install --optimize-autoloader --no-dev
+# Install PHP dependencies (skip scripts to avoid errors before .env is configured)
+RUN composer install --optimize-autoloader --no-dev --no-scripts
 
 # Set permissions for Laravel
 RUN chown -R www-data:www-data /var/www/backend \
