@@ -46,7 +46,7 @@ installed Laravel, and set up mariaDB using XAMPP.
    ```
 
 7. **Touch-ups**
-      Added 4th game to seeder, to check how layout looks with more games.
+      Added 4th game to seeder(Cyberpunk2077), to check how layout looks with more games.
       Manual TaiwlindCSS updates and small Ai promtps like "align left", add opacity, etc.
       ```bash
             Update: eneba-style.instructions.md
@@ -54,7 +54,19 @@ installed Laravel, and set up mariaDB using XAMPP.
        ```
 
 8. **Hosting**
-      Fly.io 
-      Changed from MariaDB to Postgre, to be supported by fly.io
-      Added missing dependacies.
-   
+      Changed from MariaDB to PostgreSQL, to be supported by fly.io
+      Had to run multiple iterations to setup docker and finally launch the app.
+
+      
+
+9. **Challenges**
+      I faced multiple challenges. Difficult to maintain and review code of AgenticAI and to keep up with the changes. Note to self that in the future, should give more time for research and planning phases. Biggest issue was with the hosting part, since i didn't have separate instructions.md for setting up docker and fly.io logics.
+      The knowledge what to do was there, but the application was lacking on my part, felt too reliant on the AI.
+
+10. **Summary**
+   The app is hosted at:
+      https://eneba-home-task.fly.dev
+   Public API: 
+      https://eneba-home-task.fly.dev/api/products
+
+      instructions how to launch are added on README.md file.
